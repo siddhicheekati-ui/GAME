@@ -72,19 +72,34 @@ public class Main {
      */
     public static Players playGame(Players[] players, int maxPoints, Scanner input)
     {
-
         Board board = new Board();
+
+        for (int i = 0; i < board.getSize(); i++) {
+            for (int x = 0; x < board.getSize(); x++) {
+                int rowValue = r + 1;
+                int colValue = c + 1;
+                board.setPoint(r, c, rowValue + colValue);
+            }
+        }
+
+        System.out.println("\nGame Board:");
+        System.out.println(board);
 
         while (true)
         {
-            for (Players player : players) {
+            for (int i = 0; i < players.length; i++) {
+                Players player = players[i];
+                int b = player.getPoints();
 
-                player.takeTurn(input, board, maxPoints);
+                players.takeTurn(input, board, maxPoints);
+
+                if (players.getPoints() > before) {
+                    board.applyAffect(players);
+                }
 
                 if (player.getPoints() >= maxPoints) {
                     return player;
                 }
-            }
         }
     }
 
